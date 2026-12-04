@@ -411,6 +411,11 @@ button:disabled { cursor: var(--cur-arrow) !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+  #glass:fullscreen.cursor-hidden,
+#glass:fullscreen.cursor-hidden * {
+  cursor: none !important;
+}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0dcc52e6e5e43f08fc88a896d7eead5"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -1634,10 +1639,29 @@ button:disabled { cursor: var(--cur-arrow) !important; }
   btnFull.addEventListener('click', function () {
     if (document.fullscreenElement) { document.exitFullscreen(); } else if (glass.requestFullscreen) { glass.requestFullscreen(); }
   });
-  function syncFullscreen() {
-    btnFull.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+var cursorHideTimer;
+
+function resetFullscreenCursor() {
+  clearTimeout(cursorHideTimer);
+  glass.classList.remove('cursor-hidden');
+
+  if (document.fullscreenElement === glass) {
+    cursorHideTimer = setTimeout(function () {
+      glass.classList.add('cursor-hidden');
+    }, 1500);
   }
-  document.addEventListener('fullscreenchange', syncFullscreen);
+}
+
+function syncFullscreen() {
+  btnFull.textContent = document.fullscreenElement
+    ? 'Exit fullscreen'
+    : 'Fullscreen';
+
+  resetFullscreenCursor();
+}
+
+glass.addEventListener('pointermove', resetFullscreenCursor);
+document.addEventListener('fullscreenchange', syncFullscreen);
   // iPhone Safari can't fullscreen a page section, so the button is hidden there
   if (!glass.requestFullscreen) btnFull.hidden = true;
 
