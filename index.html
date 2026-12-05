@@ -416,6 +416,39 @@ button:disabled { cursor: var(--cur-arrow) !important; }
 #glass:fullscreen.cursor-hidden * {
   cursor: none !important;
 }
+        #glass .fundraiser-links {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            left: 8px;
+            z-index: 8;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 4px;
+            pointer-events: none;
+        }
+
+        #glass .fundraiser-links[hidden] {
+            display: none;
+        }
+
+        #glass .fundraiser-links a {
+            padding: 5px 7px;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            background: #161616;
+            color: #fff;
+            font: 11px/1.2 var(--mono, monospace);
+            text-decoration: none;
+            pointer-events: auto;
+        }
+
+        #glass .fundraiser-links a:is(:hover, :focus-visible) {
+            background: #fff;
+            color: #161616;
+        }
+  
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0dcc52e6e5e43f08fc88a896d7eead5"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -518,6 +551,11 @@ button:disabled { cursor: var(--cur-arrow) !important; }
       </div>
 
       <div class="glass" id="glass">
+                    <div class="fundraiser-links" role="group" aria-label="Support Video Sync" data-live-only hidden>
+                        <a href="https://xzxmusic1.bandcamp.com/album/live-audio-visual-performances-vol-1" target="_blank" rel="noopener noreferrer">Bandcamp</a>
+                        <a href="https://shop.videosynthesisecosphere.com/products/video-sync-t-shirt" target="_blank" rel="noopener noreferrer">T-shirts</a>
+                        <a href="https://www.paypal.com/donate/?hosted_button_id=T5ZENZRXG6ECW" target="_blank" rel="noopener noreferrer">Donate</a>
+                    </div>        
         <video id="video" playsinline muted></video>
         <canvas class="fx-canvas" id="fxCanvas"></canvas>
         <iframe class="yt-clip" id="ytClip" title="Replay" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
